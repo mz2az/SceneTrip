@@ -5,6 +5,10 @@
 
 | 폴더/파일 | 무엇 |
 | --- | --- |
+| [scenetrip-ui-concept.html](scenetrip-ui-concept.html) | 여행 잡지 분위기의 모바일 UI 대안 — 전체 47개 화면·상태와 팝업 |
+| [scenetrip-ui-concept.md](scenetrip-ui-concept.md) | 실행 방법, 전체 화면 범위, 상호작용과 검증 기록 |
+| `scenetrip-ui-concept.css`, `scenetrip-ui-concept*.js` | 시안의 스타일과 화면·상태 처리 |
+| `scenetrip-ui-concept*.png`, `BUILD.bazel` | 시안 이미지와 명시적인 파일 목록 |
 | `_ios.md` | 아트보드가 지키는 값 — 색·글자·간격. 앱 소스에서 잰 것이다 |
 | `*.dc.html`, `canvas.json` | 경로여정 탭 캔버스 |
 | `brand/` | 마스코트 피노와 첫 실행 온보딩 캔버스 |

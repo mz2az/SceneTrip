@@ -112,15 +112,8 @@ time, no absolute paths, no non-deterministic output.**
 ## 5. Multi-module awareness
 
 This repo holds many Spring backends, two native mobile apps, and many Python agents. Before adding
-code, ask which category the work belongs to:
-
-| Category | Directory | Language | Owns | Talks to others via |
-| --- | --- | --- | --- | --- |
-| Backend service | `services/<name>/` | Java (Spring Boot) | its data, its API surface | `contracts/proto`, `contracts/openapi` |
-| iOS app | `apps/<name>/` | Swift | its UI and view state | generated API clients from `contracts/` |
-| Android app | `apps/<name>/` | Kotlin | its UI and view state | generated API clients from `contracts/` |
-| AI agent | `agents/<name>/` | Python | its prompts, tools, orchestration | `contracts/schemas` for tool I/O; services for data |
-| Shared library | `libs/{java,python,swift,kotlin}/<name>/` | — | reusable logic only | direct Bazel `deps` |
+code, ask which category the work belongs to — the placement table in AGENTS.md §2 maps each
+category to its directory, language, and contract surface.
 
 Rules that keep the graph clean:
 
@@ -135,17 +128,9 @@ Rules that keep the graph clean:
 
 ## 6. AI agent modules (`agents/`)
 
-Agent code is application code and gets the same rigor, plus:
-
-- **Prompts are versioned files**, not inline string literals. Store them under the module and
-  reference them as Bazel `data`.
-- **Tool I/O is schema-defined** in `contracts/schemas/` and validated at runtime on both sides.
-- **Model IDs and parameters are configuration**, never hardcoded in logic.
-- **Evaluations are tests.** An agent change ships with an eval; results go to `docs/ai/`.
-- **LLM output is untrusted input.** Validate before use; never `eval`, never interpolate into a
-  shell command, SQL query, or filesystem path.
-- **Deterministic tests must not call a live model.** Record fixtures or fake the client; live-model
-  tests are tagged `integration` + `requires-network`.
+Agent code is application code and gets the same rigor, plus the rules in `agents/CLAUDE.md`
+(prompts as versioned files, schema-defined tool I/O, no live model in deterministic tests). That
+file loads automatically when you work under `agents/`.
 
 ---
 

@@ -20,6 +20,11 @@ docs-check-index:
 docs-serve port="8000":
     ./tools/scripts/docs-serve.sh {{port}}
 
+# 앱 전체 화면의 모바일 UI 시안을 Chrome으로 열기
+[group('docs')]
+ui-preview:
+    open -a "Google Chrome" docs/product/canvas/scenetrip-ui-concept.html
+
 # 새 아키텍처 결정 기록(ADR) 생성. 예: `just adr-new "Bazel 원격 캐시 도입"`
 [group('docs')]
 adr-new title:

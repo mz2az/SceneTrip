@@ -5,6 +5,10 @@
 
 | 파일 | 무엇 |
 | --- | --- |
+| [logo-study-v2-haetae-bite.png](logo-study-v2-haetae-bite.png) | 해태가 씬트립 로고를 입에 물고 있는 시안 — 투명 배경 PNG |
+| [logo-study-v2-prompts.json](logo-study-v2-prompts.json) | 내장 ImageGen 생성 프롬프트와 참조 이미지 |
+| `logo-study-v1-*.png` | 로고 비교 시안 3종 — 프레임 핀, 필름 리본, ST 모노그램 |
+| [logo-study-v1-prompts.json](logo-study-v1-prompts.json) | 내장 ImageGen 생성 프롬프트와 이미지 파일 목록 |
 | `Main.dc.html` | 스플래시 (CSS 로 실제로 움직인다) |
 | `Mascot.dc.html` | 마스코트 시트 — 만든 과정, 포즈 다섯, 이름, 색 |
 | `Tutorial1–4.dc.html` | 사용법 넉 장 |
