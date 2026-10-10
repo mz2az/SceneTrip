@@ -71,7 +71,19 @@ mobile_api_config(
 
 swift_library(
     name = "scenetrip-ios",
-    srcs = glob(["src/**/*.swift"]) + [
+    srcs = glob(
+        ["src/**/*.swift"],
+        exclude = [
+            "src/CommunityTab/CommunityBridge.swift",
+            "src/CommunityTab/CommunityClient.swift",
+            "src/CommunityTab/CommunitySubmission.swift",
+            "src/CommunityTab/PostRemotePhoto.swift",
+        ],
+    ) + [
+        "src/CommunityTab/CommunityBridge.swift",
+        "src/CommunityTab/CommunityClient.swift",
+        "src/CommunityTab/CommunitySubmission.swift",
+        "src/CommunityTab/PostRemotePhoto.swift",
         ":api_configuration",
         ":secrets_swift",
     ],
@@ -147,7 +159,12 @@ ios_application(
 swift_library(
     name = "unit_test_lib",
     testonly = True,
-    srcs = glob(["tests/**/*.swift"]),
+    srcs = glob(
+        ["tests/**/*.swift"],
+        exclude = ["tests/CommunityServerTests.swift"],
+    ) + [
+        "tests/CommunityServerTests.swift",
+    ],
     module_name = "SceneTripTests",
     tags = [
         "ios",
