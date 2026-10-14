@@ -23,6 +23,7 @@
 | [onboarding-refresh.md](onboarding-refresh.md) | 현재 AI 일정 안내와 사용법 이전/다음·큰 글자 접근성을 맞춘다 (MZ2AZ-399) |
 | [android-ios-parity.md](android-ios-parity.md) | Android를 현재 iOS의 리뷰·사진·POI 코스·요청 재시도·한도 처리에 맞춘다 |
 | [ios-followup-accessibility.md](ios-followup-accessibility.md) | iOS 큰 글자 길찾기 안내·해태 배치와 사진 업로드 실패 경계 (MZ2AZ-387) |
+| [mobile-ui-concept.md](mobile-ui-concept.md) | 현재 모바일 앱과 비교하는 HTML UI 대안 시안 |
 | [dev-lifecycle.md](dev-lifecycle.md) | 버튼 하나로 DEV 올리기·내리기 — runner·Secret·배포·Cloudflare DNS |
 | [aws-teardown.md](aws-teardown.md) | 비용 절감을 위한 서비스·bootstrap 수동 삭제와 잔존 데이터 정책 |
 | [alb-deployment.md](alb-deployment.md) | ALB 진입점·신뢰 경계·배포 검증·교육자료 전환 |
