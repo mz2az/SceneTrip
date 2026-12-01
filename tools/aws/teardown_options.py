@@ -5,8 +5,9 @@ import os
 from tools.aws.config import matched
 
 # 실제 사용자가 있는 환경 — 삭제 도구가 지우지 않는다(MZ2AZ-364, 2026-10-13). 읽기 전용 삭제 계획(plan)은 된다.
-# 워크플로(aws-destroy.yml)의 선택지에서도 뺐다. 지우려면 이 목록을 고치는 PR 이 먼저다 — 실수 한 번·클릭 한 번으로 지워지지 않게.
-PROTECTED_ENVIRONMENTS = ("prd",)
+# 지우려면 이 목록을 고치는 PR 이 먼저다 — 실수 한 번·클릭 한 번으로 지워지지 않게.
+# 2026-12-01 서비스 종료로 prd 를 뺐다(MZ2AZ-603). 삭제 확인값(DELETE prd <계정>)·PRD 환경 승인·최종 스냅샷 보존은 그대로다.
+PROTECTED_ENVIRONMENTS: tuple[str, ...] = ()
 
 TEARDOWN_COMMANDS = {
     "service-destroy-plan": ("service", "plan"),
