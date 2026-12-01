@@ -1,4 +1,8 @@
-"""PRD 삭제 차단(MZ2AZ-364)을 클라우드 없이 검사한다."""
+"""PRD 삭제 허용 규칙을 클라우드 없이 검사한다.
+
+MZ2AZ-364(2026-10-13)는 PRD 삭제를 막았고, 서비스 종료 결정(MZ2AZ-603, 2026-12-01)으로
+PRD 도 정확한 삭제 확인값(DELETE prd <계정>)이 있으면 지울 수 있게 열었다.
+"""
 
 import os
 import re
@@ -34,12 +38,12 @@ def environment_options(workflow):
 
 
 class PrdTeardownProtectionTest(unittest.TestCase):
-    def test_protected_environments_is_prd_only(self):
+    def test_no_environment_is_protected(self):
         from tools.aws.teardown_options import PROTECTED_ENVIRONMENTS
 
-        self.assertEqual(PROTECTED_ENVIRONMENTS, ("prd",))
+        self.assertEqual(PROTECTED_ENVIRONMENTS, ())
 
-    def test_prd_destroy_is_refused_even_with_correct_confirmation(self):
+    def test_prd_destroy_is_allowed_with_correct_confirmation(self):
         from tools.aws.teardown_options import validate_teardown
 
         settings = prd_settings()
@@ -48,13 +52,29 @@ class PrdTeardownProtectionTest(unittest.TestCase):
             "AWS_BOOTSTRAP_ROLE_ARN": BOOTSTRAP_ROLE,
         }
         for scope in ("service", "bootstrap"):
-            with (
-                self.subTest(scope=scope),
-                patch.dict("os.environ", env, clear=True),
-                self.assertRaises(ValueError) as caught,
-            ):
+            with self.subTest(scope=scope), patch.dict("os.environ", env, clear=True):
                 validate_teardown(settings, scope, "destroy", "retain", "false")
-            self.assertIn("MZ2AZ-364", str(caught.exception))
+
+    def test_prd_destroy_is_refused_without_or_with_wrong_confirmation(self):
+        from tools.aws.teardown_options import validate_teardown
+
+        settings = prd_settings()
+        confirmations = {
+            "missing": None,
+            "wrong environment": f"DELETE dev {settings.account}",
+            "wrong account": "DELETE prd 000000000000",
+        }
+        for scope in ("service", "bootstrap"):
+            for label, confirmation in confirmations.items():
+                env = {"AWS_BOOTSTRAP_ROLE_ARN": BOOTSTRAP_ROLE}
+                if confirmation is not None:
+                    env["AWS_DELETE_CONFIRMATION"] = confirmation
+                with (
+                    self.subTest(scope=scope, confirmation=label),
+                    patch.dict("os.environ", env, clear=True),
+                    self.assertRaises(ValueError),
+                ):
+                    validate_teardown(settings, scope, "destroy", "retain", "false")
 
     def test_prd_plan_is_still_allowed(self):
         from tools.aws.teardown_options import validate_teardown
@@ -91,15 +111,14 @@ class PrdTeardownProtectionTest(unittest.TestCase):
                     },
                     clear=True,
                 ),
-                self.assertRaises(ValueError) as caught,
+                self.assertRaises(ValueError),
             ):
                 validate_teardown(settings, scope, "destroy", "retain", "false")
-            self.assertNotIn("MZ2AZ-364", str(caught.exception))
 
 
 class PrdWorkflowProtectionTest(unittest.TestCase):
-    def test_destroy_workflow_offers_dev_only(self):
-        self.assertEqual(environment_options("aws-destroy.yml"), ["dev"])
+    def test_destroy_workflow_offers_dev_and_prd(self):
+        self.assertEqual(environment_options("aws-destroy.yml"), ["dev", "prd"])
 
     def test_deploy_and_bootstrap_still_offer_dev_and_prd(self):
         for workflow in ("aws-deploy.yml", "aws-bootstrap.yml"):

@@ -4,10 +4,10 @@ on:
   workflow_dispatch:
     inputs:
       environment:
-        description: 삭제할 GitHub Environment — prd 는 막혀 있다(MZ2AZ-364, tools/aws/teardown_options.py)
+        description: 삭제할 GitHub Environment — prd 는 서비스 종료로 열었다(MZ2AZ-603, 그전에는 MZ2AZ-364 로 막혀 있었다)
         required: true
         type: choice
-        options: [dev]
+        options: [dev, prd]
       scope:
         description: service 삭제 완료 후 bootstrap을 별도 실행
         required: true
