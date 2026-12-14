@@ -22,6 +22,11 @@ spec:
         checksum/config: {{ include (print $.Template.BasePath "/config.yaml") $ | sha256sum }}
     spec:
       automountServiceAccountToken: false
+      {{- if ne $name "trip-guide" }}
+      # 아래 preStop 대기 15 초 + Spring graceful shutdown 최대 30 초(기본값)를 다 쓰고도 남게 잡는다.
+      # 모자라면 마무리 중인 요청이 강제 종료(SIGKILL)로 끊긴다.
+      terminationGracePeriodSeconds: 60
+      {{- end }}
       {{- if eq $name "scene-api" }}
       # 사용자 사진 버킷 권한을 EKS Pod Identity 로 받는다 — Terraform 이 이 이름으로 역할을 잇는다
       # (platform/terraform/aws/eks.tf 의 scene_api_media). 쿠버네티스 API 토큰은 여전히 마운트하지 않는다.
@@ -96,6 +101,18 @@ spec:
             {{- end }}
           envFrom:
             - secretRef: { name: trip-guide-secrets }
+          {{- end }}
+          {{- if ne $name "trip-guide" }}
+          # 파드를 내릴 때 쿠버네티스는 종료 신호(SIGTERM)와 「요청 보낼 명단에서 빼기」를 동시에 시작한다.
+          # 신호가 먼저 닿으면 서버는 새 연결을 거부하는데, 명단이 아직 안 바뀐 ALB(→gateway)·Service(→scene-api)는
+          # 이 파드로 새 요청을 계속 보내 502 가 난다. 15 초 동안 계속 응답하며 명단 제거가 퍼지길 기다린 뒤 신호를 받는다.
+          # ALB 대상 해제는 Service 갱신보다 느려 로컬 매니페스트의 5 초보다 길게 둔다.
+          # 내장 sleep 동작이다 — exec 로 sleep 명령을 부르지 않는다(JRE 런타임 이미지에 셸이 없을 수 있다).
+          # trip-guide 는 한 벌·Recreate 라 받아 줄 다른 파드가 없어 대기는 끊김만 늘린다 — 넣지 않는다.
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 15
           {{- end }}
           startupProbe:
             httpGet:
