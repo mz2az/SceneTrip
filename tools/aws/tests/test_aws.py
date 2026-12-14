@@ -55,6 +55,7 @@ from tools.aws.tests.test_entrypoint import EntryPointTest
 from tools.aws.tests.test_gateway_cors import GatewayCorsChartTest
 from tools.aws.tests.test_gateway_limits import GatewayLimitsChartTest
 from tools.aws.tests.test_gateway_routes import GatewayContractRoutesTest
+from tools.aws.tests.test_graceful_drain import GracefulDrainChartTest
 from tools.aws.tests.test_lifecycle import CloudflareTest, LifecycleTest, SignozDnsTest
 from tools.aws.tests.test_loadtest_mode import LoadtestModeChartTest
 from tools.aws.tests.test_media import MediaChartTest, MediaDeployValuesTest
@@ -146,6 +147,7 @@ __all__ = [
     "GatewayContractRoutesTest",
     "GatewayCorsChartTest",
     "GatewayLimitsChartTest",
+    "GracefulDrainChartTest",
     "LegacyAuthSlotTest",
     "LifecycleTest",
     "LoadtestModeChartTest",

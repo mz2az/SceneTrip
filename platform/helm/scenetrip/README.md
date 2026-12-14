@@ -38,6 +38,11 @@ gateway 8080 연결만 허용하며 배포기는 default NodeClass에 해당 클
 | `tripGuide.replicas` | 1, Recreate | 1, Recreate |
 | `otel.endpoint` | 빈 값이면 비활성 | 빈 값이면 비활성 |
 
+**배포 중 요청을 끊지 않는다.** scene-api·gateway 는 롤링 배포(PRD 2벌)에 더해, 파드가 내려갈 때 종료 신호보다
+`preStop` 15초 대기가 먼저 돈다. 그동안 파드는 계속 응답하고 ALB·Service 가 이 파드를 명단에서 뺀다. 그 뒤 scene-api 는
+graceful shutdown(최대 30초)으로 남은 요청을 마무리한다. 종료 유예는 이 둘을 덮는 60초다. trip-guide 는 한 벌·Recreate 라
+재배포 때 잠깐 끊긴다.
+
 에이전트는 메모리 세션을 사용해 재배포 시 대화가 초기화된다. `values.yaml`의 이미지·DB·
 인증서·접근 CIDR·도메인은 배포 실행기가 검증된 Terraform 출력과 입력으로 채운다.
 런타임 Secret에는 `app_runtime`만 전달하고 Flyway를 앱에서 끈다. DB 관리자는 배포
